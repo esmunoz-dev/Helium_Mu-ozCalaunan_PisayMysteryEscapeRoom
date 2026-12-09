@@ -14,26 +14,35 @@ class LogicPuzzle(EscapePuzzle):
 
     def check_answer(self, user_answer):
         super().is_correct(user_answer)
-        try:
 
-            if self.__answer == "15":
-                self.mark_solved()
-                return True
-            elif self.__answer == " 15":
-                self.mark_solved()
-                return True
-            elif self.__answer == " 15":
-                self.mark_solved()
-                return True
-            elif self.__answer == "15 ":
-                self.mark_solved()
-                return True
-            elif self.__answer == 15:
-                self.mark_solved()
-                return True
-        except (ValueError, TypeError):
-            super().record_attempt()
-            
+        if self.__answer == "15":
             self.mark_solved()
+            return True
+        elif self.__answer == " 15":
+            self.mark_solved()
+            return True
+        elif self.__answer == " 15":
+            self.mark_solved()
+            return True
+        elif self.__answer == "15 ":
+            self.mark_solved()
+            return True
+        elif self.__answer == 15:
+            self.mark_solved()
+            return True
+
+        cleaned = str(user_answer).strip()
+        try:
+            numeric_answer = int(cleaned)
+        except ValueError:
+            self.record_attempt()
             return False
+
+        if self.is_correct(numeric_answer):
+            self.mark_solved()
+            return True
+        else:
+            self.record_attempt()
+            return False
+        
 

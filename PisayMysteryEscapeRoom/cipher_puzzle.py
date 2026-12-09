@@ -36,9 +36,6 @@ class CipherPuzzle(EscapePuzzle):
         elif self.__answer == " PISAY":
             self.mark_solved()
             return True
-        else:
-            super().record_attempt()
-            
-            self.mark_solved()
+        elif self.get_status() or self.is_locked_out():
             return False
             
