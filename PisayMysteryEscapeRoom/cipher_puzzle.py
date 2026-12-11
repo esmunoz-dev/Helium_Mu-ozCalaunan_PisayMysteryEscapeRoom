@@ -1,44 +1,25 @@
 from escape_puzzle import EscapePuzzle
 
+
 class CipherPuzzle(EscapePuzzle):
-    def __init__(self, puzzle_name, answer):
-        super().__init__(puzzle_name, answer)
-        self.puzzle_name = "Cipher Terminal"
-        self.__answer = "PISAY"
+    def __init__(self):
+        super().__init__("Cipher Terminal", "PISAY")
 
-
-    print("===== CIPHER TERMINAL =====")
-    print("")
-    print("Decode the encrypted message:")
-    print("QJTBZ")
+    def display_puzzle(self):
+        print("===== CIPHER TERMINAL =====")
+        print("Decode the encrypted message:")
+        print("QJTBZ")
+        print("Hint: Move each letter one position")
+        print("backward in the alphabet.")
 
     def check_answer(self, user_answer):
-        super().is_correct(user_answer)
-        
-        if self.__answer == "PISAY":
-            self.mark_solved()
-            return True
-        elif self.__answer == "pisay":
-            self.mark_solved()
-            return True
-        elif self.__answer == "Pisay":
-            self.mark_solved()
-            return True
-        elif self.__answer == " pisay":
-            self.mark_solved()
-            return True
-        elif self.__answer == "pisay ":
-            self.mark_solved()
-            return True
-        elif self.__answer == "PISAY ":
-            self.mark_solved()
-            return True
-        elif self.__answer == " PISAY":
+        if self.get_status() or self.is_locked_out():
+            return False
+
+        cleaned = str(user_answer).strip().upper()
+        if self.is_correct(cleaned):
             self.mark_solved()
             return True
         else:
-            super().record_attempt()
-            
-            self.mark_solved()
+            self.record_attempt()
             return False
-            
